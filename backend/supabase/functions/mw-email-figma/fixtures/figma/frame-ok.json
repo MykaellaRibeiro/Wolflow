@@ -1,0 +1,46 @@
+{
+  "name": "Arquivo de prova",
+  "nodes": {
+    "1:2": {
+      "document": {
+        "id": "1:2", "name": "email/Boas-vindas", "type": "FRAME", "layoutMode": "VERTICAL",
+        "absoluteBoundingBox": { "x": 0, "y": 0, "width": 600, "height": 900 },
+        "children": [
+          {
+            "id": "1:3", "name": "Topo", "type": "FRAME", "layoutMode": "VERTICAL",
+            "absoluteBoundingBox": { "x": 0, "y": 0, "width": 600, "height": 300 },
+            "children": [
+              { "id": "1:4", "name": "Título", "type": "TEXT", "characters": "Olá {{first_name}} & <bem-vindo>",
+                "style": { "fontSize": 24, "fontWeight": 700, "textAlignHorizontal": "CENTER", "lineHeightPx": 32 },
+                "fills": [{ "type": "SOLID", "color": { "r": 0.2, "g": 0.4, "b": 0.6, "a": 1 } }] },
+              { "id": "1:5", "name": "Foto", "type": "RECTANGLE",
+                "fills": [{ "type": "IMAGE", "imageRef": "abc123", "scaleMode": "FILL" }] }
+            ]
+          },
+          {
+            "id": "1:6", "name": "Linha", "type": "FRAME", "layoutMode": "HORIZONTAL",
+            "children": [
+              { "id": "1:7", "name": "Col A", "type": "FRAME", "layoutMode": "VERTICAL",
+                "children": [{ "id": "1:8", "name": "A", "type": "TEXT", "characters": "Coluna A", "style": { "fontSize": 14 } }] },
+              { "id": "1:9", "name": "Col B", "type": "FRAME", "layoutMode": "VERTICAL",
+                "children": [{ "id": "1:10", "name": "B", "type": "TEXT", "characters": "Coluna B", "style": { "fontSize": 14 } }] }
+            ]
+          },
+          {
+            "id": "1:11", "name": "botao | https://wolfgestao.com/oferta?x=1&y=2", "type": "FRAME",
+            "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 0, "b": 0, "a": 1 } }],
+            "children": [{ "id": "1:12", "name": "Rótulo", "type": "TEXT", "characters": "Quero <já>" }]
+          },
+          { "id": "1:13", "name": "Logo vetor", "type": "VECTOR" },
+          {
+            "id": "1:14", "name": "botao | {{cart_url}}", "type": "FRAME",
+            "children": [{ "id": "1:15", "name": "Rótulo", "type": "TEXT", "characters": "Carrinho" }]
+          },
+          { "id": "1:16", "name": "Escondido", "type": "TEXT", "characters": "não aparece", "visible": false }
+        ]
+      },
+      "components": {},
+      "schemaVersion": 0
+    }
+  }
+}

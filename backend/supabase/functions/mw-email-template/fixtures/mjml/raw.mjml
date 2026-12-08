@@ -1,0 +1,23 @@
+<mjml>
+  <mj-head>
+    <mj-title>Oferta</mj-title>
+    <mj-preview>Olá {{first_name|"cliente"}}</mj-preview>
+    <mj-style inline="inline">.destaque { color: #dd0000; font-weight: bold; }</mj-style>
+    <mj-style>@media only screen and (max-width: 480px) { .col { width: 100% !important; } }</mj-style>
+  </mj-head>
+  <mj-body background-color="#f4f4f4" width="600px">
+    <mj-raw><!--[if mso]><table role="presentation" width="600"><tr><td><![endif]--></mj-raw>
+    <mj-section background-url="https://SEU_PROJECT_REF.supabase.co/storage/v1/object/public/mw-email-assets/00000000-0000-4000-8000-000000000000.png" background-size="cover" padding="40px 0">
+      <mj-column css-class="col">
+        <mj-image src="https://SEU_PROJECT_REF.supabase.co/storage/v1/object/public/mw-email-assets/11111111-1111-4111-8111-111111111111.jpg" alt='Oi {{first_name|"amigo"}}' width="200px" />
+        <mj-text align="center" font-size="20px"><span class="destaque">Olá {{first_name|"cliente"}}</span>, seu
+          desconto em {{custom.plano|"seu plano"}} chegou.</mj-text>
+        <mj-button href="https://example.com/oferta" background-color="#0055ff" border-radius="6px">Quero</mj-button>
+        <mj-divider border-color="#cccccc" />
+        <mj-spacer height="20px" />
+        <mj-text font-size="12px" color="#777777">Você recebeu porque é cliente. {{email}}</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-raw><!--[if mso]></td></tr></table><![endif]--></mj-raw>
+  </mj-body>
+</mjml>

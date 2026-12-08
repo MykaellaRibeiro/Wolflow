@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta da semana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins');
+@font-face { font-family: 'Poppins'; src: url('https://fonts.gstatic.com/s/poppins.woff2') format('woff2'); }
+body { margin: 0; background-color: #f2f2f2; font-family: 'Poppins', Arial, sans-serif; }
+.hero { background-image: url('https://img.exemplo.com/fundo.png'); background-color: #1a1a2e; padding: 40px; }
+.botao { background: linear-gradient(90deg, #ff6a00, #ee0979); color: #ffffff; border-radius: 24px; padding: 12px 28px; }
+.linha { display: flex; gap: 16px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<header style="background-color:#1a1a2e;padding:16px 24px;">
+  <img src="http://img.exemplo.com/logo.jpg" alt="Logo" width="120">
+</header>
+<section class="hero" style="text-align:center;">
+  <h1 style="color:#ffffff;font-family:'Poppins', Arial, sans-serif;">Oferta da semana</h1>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="Selo" width="64" height="64">
+</section>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;">
+  <tr>
+    <td background="https://img.exemplo.com/textura.png" style="padding:24px;background-color:#ffffff;">
+      <div class="linha">
+        <img src="https://img.exemplo.com/produto-1.png" alt="Produto 1" width="270">
+        <img src="https://img.exemplo.com/produto-1.png" alt="Produto 1 de novo" width="270">
+      </div>
+      <p style="font-size:16px;line-height:24px;color:#333333;">Olá {{first_name|"cliente"}}, aproveite a oferta.</p>
+      <a href="https://loja.exemplo.com/oferta" class="botao" style="display:inline-block;background-color:#ee0979;color:#ffffff;text-decoration:none;">Quero aproveitar</a>
+      <button style="background:#ee0979;color:#ffffff;">Comprar</button>
+    </td>
+  </tr>
+</table>
+<footer style="background-color:#eeeeee;padding:16px;font-size:12px;color:#777777;">
+  Você recebe este e-mail porque se cadastrou na loja.
+  <img src="https://img.exemplo.com/rodape.svg" alt="ícone">
+  <img src="https://img.exemplo.com/grande.png" alt="grande">
+  <img src="https://img.exemplo.com/sumiu.png" alt="sumiu">
+</footer>
+</body>
+</html>

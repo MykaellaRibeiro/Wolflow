@@ -1,0 +1,2 @@
+{ "nodes": { "1:2": { "document": { "id": "1:2", "name": "Boas-vindas", "type": "FRAME",
+  "absoluteBoundingBox": { "x": 0, "y": 0, "width": 600, "height": 100 }, "children": [] } } } }

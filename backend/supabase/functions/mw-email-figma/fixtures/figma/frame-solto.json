@@ -1,0 +1,42 @@
+{
+  "name": "Arquivo de prova B4f",
+  "nodes": {
+    "1:2": {
+      "document": {
+        "id": "1:2", "name": "Promo", "type": "FRAME",
+        "absoluteBoundingBox": { "x": 1000, "y": 2000, "width": 600, "height": 700 },
+        "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 1, "b": 1, "a": 1 } }],
+        "children": [
+          { "id": "2:1", "name": "Rodapé", "type": "TEXT", "characters": "Rodapé da promoção",
+            "absoluteBoundingBox": { "x": 1040, "y": 2640, "width": 520, "height": 20 },
+            "style": { "fontFamily": "Arial", "fontSize": 12 } },
+          { "id": "2:2", "name": "Faixa", "type": "RECTANGLE",
+            "absoluteBoundingBox": { "x": 1000, "y": 2000, "width": 600, "height": 8 },
+            "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 0.4, "b": 0, "a": 1 } }] },
+          {
+            "id": "2:3", "name": "Cartão", "type": "FRAME",
+            "absoluteBoundingBox": { "x": 1040, "y": 2040, "width": 520, "height": 200 },
+            "children": [
+              { "id": "2:4", "name": "Fundo", "type": "RECTANGLE",
+                "absoluteBoundingBox": { "x": 1040, "y": 2040, "width": 520, "height": 200 },
+                "fills": [{ "type": "SOLID", "color": { "r": 1, "g": 0.9568627, "b": 0.8980392, "a": 1 } }] },
+              { "id": "2:5", "name": "Chamada", "type": "TEXT", "characters": "Desconto de 20%",
+                "absoluteBoundingBox": { "x": 1064, "y": 2064, "width": 472, "height": 32 },
+                "style": { "fontFamily": "Inter", "fontSize": 24, "fontWeight": 700 } },
+              { "id": "2:6", "name": "Detalhe", "type": "TEXT", "characters": "Só esta semana",
+                "absoluteBoundingBox": { "x": 1064, "y": 2120, "width": 472, "height": 24 },
+                "style": { "fontFamily": "Inter", "fontSize": 16 } }
+            ]
+          },
+          { "id": "2:7", "name": "Banner", "type": "RECTANGLE",
+            "absoluteBoundingBox": { "x": 1040, "y": 2280, "width": 520, "height": 300 },
+            "fills": [{ "type": "IMAGE", "imageRef": "def456", "scaleMode": "FILL" }] },
+          { "id": "2:8", "name": "Ícone", "type": "VECTOR",
+            "absoluteBoundingBox": { "x": 1280, "y": 2600, "width": 40, "height": 20 } }
+        ]
+      },
+      "components": {},
+      "schemaVersion": 0
+    }
+  }
+}

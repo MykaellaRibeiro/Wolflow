@@ -1,0 +1,197 @@
+diff --git a/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts b/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
+index e40d9d2..00115f6 100644
+--- a/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
++++ b/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
+@@ -135,7 +135,7 @@ import { Label } from 'baileys/lib/Types/Label';
+ import { LabelAssociation } from 'baileys/lib/Types/LabelAssociation';
+ import { spawn } from 'child_process';
+ import { isArray, isBase64, isURL } from 'class-validator';
+-import { createHash } from 'crypto';
++import { createHash, randomUUID } from 'crypto';
+ import EventEmitter2 from 'eventemitter2';
+ import ffmpeg from 'fluent-ffmpeg';
+ import FormData from 'form-data';
+@@ -143,7 +143,8 @@ import Long from 'long';
+ import mimeTypes from 'mime-types';
+ import NodeCache from 'node-cache';
+ import cron from 'node-cron';
+-import { release } from 'os';
++import { rm, writeFile } from 'fs/promises';
++import { release, tmpdir } from 'os';
+ import { join } from 'path';
+ import P from 'pino';
+ import qrcode, { QRCodeToDataURLOptions } from 'qrcode';
+@@ -3129,84 +3130,103 @@ export class BaileysStartupService extends ChannelStartupService {
+       this.logger.verbose('Audio converted');
+       return Buffer.from(data.audio, 'base64');
+     } else {
+-      let inputAudioStream: PassThrough;
+-
+-      if (isURL(audio)) {
+-        const timestamp = new Date().getTime();
+-        const parsedURL = new URL(audio);
+-        parsedURL.searchParams.set('timestamp', timestamp.toString());
+-        const url = parsedURL.toString();
+-
+-        const config: any = { responseType: 'stream' };
+-
+-        const response = await axios.get(url, config);
+-        inputAudioStream = response.data.pipe(new PassThrough());
+-      } else {
+-        const audioBuffer = Buffer.from(audio, 'base64');
+-        inputAudioStream = new PassThrough();
+-        inputAudioStream.end(audioBuffer);
+-      }
++      // patch da Wolf (0002): o áudio vai inteiro para um arquivo temporário antes do ffmpeg (lido em stream, um m4a com
++      // o moov no fim não converte e saía uma voz vazia); o temporário sai em qualquer saída; falha do ffmpeg vira 400
++      const inputPath = join(tmpdir(), `mw-audio-${randomUUID()}`);
++      try {
++        if (isURL(audio)) {
++          const timestamp = new Date().getTime();
++          const parsedURL = new URL(audio);
++          parsedURL.searchParams.set('timestamp', timestamp.toString());
++          const url = parsedURL.toString();
+ 
+-      const isLpcm = isURL(audio) && /\.lpcm($|\?)/i.test(audio);
++          // o mesmo teto do corpo que a Evolution aceita (136 MB, src/main.ts)
++          const config: any = { responseType: 'arraybuffer', maxContentLength: 136 * 1024 * 1024 };
+ 
+-      return new Promise((resolve, reject) => {
+-        const outputAudioStream = new PassThrough();
+-        const chunks: Buffer[] = [];
++          const response = await axios.get(url, config);
++          await writeFile(inputPath, Buffer.from(response.data));
++        } else {
++          await writeFile(inputPath, Buffer.from(audio, 'base64'));
++        }
+ 
+-        outputAudioStream.on('data', (chunk) => chunks.push(chunk));
+-        outputAudioStream.on('end', () => {
+-          const outputBuffer = Buffer.concat(chunks);
+-          resolve(outputBuffer);
+-        });
++        const isLpcm = isURL(audio) && /\.lpcm($|\?)/i.test(audio);
++
++        return await new Promise<Buffer>((resolve, reject) => {
++          const outputAudioStream = new PassThrough();
++          const chunks: Buffer[] = [];
++          let ffmpegEnded = false;
++          let outputEnded = false;
++          let failed = false;
++          const fail = (error: unknown) => {
++            if (failed) return;
++            failed = true;
++            this.logger.error(`processAudio: ffmpeg falhou: ${error instanceof Error ? error.message : String(error)}`);
++            // as exceções da Evolution lançam no construtor (src/exceptions): o objeto lançado (status 400) é o motivo
++            try {
++              new BadRequestException('Failed to convert audio: media must be a valid audio file');
++            } catch (badRequest) {
++              reject(badRequest);
++            }
++          };
++          const done = () => {
++            if (failed || !ffmpegEnded || !outputEnded) return;
++            resolve(Buffer.concat(chunks));
++          };
+ 
+-        outputAudioStream.on('error', (error) => {
+-          console.log('error', error);
+-          reject(error);
+-        });
++          outputAudioStream.on('data', (chunk) => chunks.push(chunk));
++          outputAudioStream.on('end', () => {
++            outputEnded = true;
++            done();
++          });
++          outputAudioStream.on('error', fail);
+ 
+-        ffmpeg.setFfmpegPath(ffmpegPath.path);
++          ffmpeg.setFfmpegPath(ffmpegPath.path);
+ 
+-        let command = ffmpeg(inputAudioStream);
++          let command = ffmpeg(inputPath);
+ 
+-        if (isLpcm) {
+-          this.logger.verbose('Detected LPCM input – applying raw PCM settings');
+-          command = command.inputFormat('s16le').inputOptions(['-ar', '24000', '-ac', '1']);
+-        }
++          if (isLpcm) {
++            this.logger.verbose('Detected LPCM input – applying raw PCM settings');
++            command = command.inputFormat('s16le').inputOptions(['-ar', '24000', '-ac', '1']);
++          }
+ 
+-        command
+-          .outputFormat('ogg')
+-          .noVideo()
+-          .audioCodec('libopus')
+-          .addOutputOptions('-avoid_negative_ts make_zero')
+-          .audioBitrate('128k')
+-          .audioFrequency(48000)
+-          .audioChannels(1)
+-          .outputOptions([
+-            '-write_xing',
+-            '0',
+-            '-compression_level',
+-            '10',
+-            '-application',
+-            'voip',
+-            '-fflags',
+-            '+bitexact',
+-            '-flags',
+-            '+bitexact',
+-            '-id3v2_version',
+-            '0',
+-            '-map_metadata',
+-            '-1',
+-            '-map_chapters',
+-            '-1',
+-            '-write_bext',
+-            '0',
+-          ])
+-          .pipe(outputAudioStream, { end: true })
+-          .on('error', function (error) {
+-            console.log('error', error);
+-            reject(error);
+-          });
+-      });
++          command
++            .outputFormat('ogg')
++            .noVideo()
++            .audioCodec('libopus')
++            .addOutputOptions('-avoid_negative_ts make_zero')
++            .audioBitrate('128k')
++            .audioFrequency(48000)
++            .audioChannels(1)
++            .outputOptions([
++              '-write_xing',
++              '0',
++              '-compression_level',
++              '10',
++              '-application',
++              'voip',
++              '-fflags',
++              '+bitexact',
++              '-flags',
++              '+bitexact',
++              '-id3v2_version',
++              '0',
++              '-map_metadata',
++              '-1',
++              '-map_chapters',
++              '-1',
++              '-write_bext',
++              '0',
++            ])
++            .on('error', fail)
++            .on('end', () => {
++              ffmpegEnded = true;
++              done();
++            })
++            .pipe(outputAudioStream, { end: true });
++        });
++      } finally {
++        await rm(inputPath, { force: true });
++      }
+     }
+   }
+ 

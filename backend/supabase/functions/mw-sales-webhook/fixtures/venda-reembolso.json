@@ -1,0 +1,8 @@
+{
+  "event_id": "entrega-0002",
+  "order_id": "PED-0001",
+  "status": "refunded",
+  "amount_minor": 19700,
+  "currency": "BRL",
+  "occurred_at": "2026-11-05T09:00:00-03:00"
+}

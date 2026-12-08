@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "trigger",
+      "data": {
+        "kind": "ig_comment",
+        "ig_account_id": "fe0f1648-d481-4488-a85d-0281ef875679",
+        "keywords": ["quero"],
+        "match_mode": "contains"
+      }
+    },
+    {
+      "id": "p1",
+      "type": "public_reply",
+      "data": { "variants": ["Te chamei no direct! 🐺", "Olha seu direct 👀", "Mandei no seu direct!"] }
+    },
+    {
+      "id": "m1",
+      "type": "send_message",
+      "data": {
+        "text": "Oi, {{first_name}}! Que bom que você comentou 🐺 Toca no botão que eu te mando o material.",
+        "buttons": [{ "id": "b1", "title": "Quero o material" }]
+      }
+    },
+    { "id": "a1", "type": "action", "data": { "kind": "add_tag", "tag_id": "tag:Lead demo" } },
+    {
+      "id": "m2",
+      "type": "send_message",
+      "data": { "text": "Aqui está: https://wolfgestao.com Ficou alguma dúvida? É só me responder aqui." }
+    },
+    { "id": "w1", "type": "wait_reply", "data": { "timeout_minutes": 60 } },
+    { "id": "m3", "type": "send_message", "data": { "text": "Vou te passar para alguém da equipe 🙂" } },
+    { "id": "h1", "type": "handoff", "data": {} },
+    {
+      "id": "m4",
+      "type": "send_message",
+      "data": { "text": "Espero que o material ajude! Qualquer coisa, estou por aqui." }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "t1", "target": "p1" },
+    { "id": "e2", "source": "p1", "target": "m1" },
+    { "id": "e3", "source": "m1", "target": "a1", "sourceHandle": "b1" },
+    { "id": "e4", "source": "a1", "target": "m2" },
+    { "id": "e5", "source": "m2", "target": "w1" },
+    { "id": "e6", "source": "w1", "target": "m3", "sourceHandle": "reply" },
+    { "id": "e7", "source": "m3", "target": "h1" },
+    { "id": "e8", "source": "w1", "target": "m4", "sourceHandle": "timeout" }
+  ]
+}

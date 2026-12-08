@@ -1,0 +1,12 @@
+{
+  "event_id": "entrega-0001",
+  "order_id": "PED-0001",
+  "status": "paid",
+  "amount_minor": 19700,
+  "currency": "BRL",
+  "occurred_at": "2026-11-04T12:00:00Z",
+  "customer": { "email": " Compra.Teste@Example.com ", "phone": "(81) 98765-4321", "name": "  Cliente   Teste " },
+  "utm": { "source": "wolflow", "medium": "email", "campaign": "black-friday", "content": "link-1" },
+  "tracking": { "fbp": "fb.1.1700000000000.1234567890", "page_url": "https://loja.example.com/obrigado" },
+  "plataforma_extra": { "ignorado": true }
+}

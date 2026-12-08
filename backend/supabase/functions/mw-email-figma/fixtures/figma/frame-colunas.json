@@ -1,0 +1,10 @@
+{ "nodes": { "1:2": { "document": { "id": "1:2", "name": "email/Colunas", "type": "FRAME",
+  "absoluteBoundingBox": { "x": 0, "y": 0, "width": 600, "height": 200 },
+  "children": [
+    { "id": "2:1", "name": "Linha", "type": "FRAME", "layoutMode": "HORIZONTAL", "children": [
+      { "id": "2:2", "name": "C1", "type": "TEXT", "characters": "um" },
+      { "id": "2:3", "name": "C2", "type": "TEXT", "characters": "dois" },
+      { "id": "2:4", "name": "C3", "type": "TEXT", "characters": "três" },
+      { "id": "2:5", "name": "C4", "type": "TEXT", "characters": "quatro" }
+    ] }
+  ] } } } }

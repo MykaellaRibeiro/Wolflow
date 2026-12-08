@@ -1,0 +1,63 @@
+diff --git a/src/api/dto/sendMessage.dto.ts b/src/api/dto/sendMessage.dto.ts
+index ba9ecf5..0aa9564 100644
+--- a/src/api/dto/sendMessage.dto.ts
++++ b/src/api/dto/sendMessage.dto.ts
+@@ -13,6 +13,8 @@ export class Options {
+   encoding?: boolean;
+   mentionsEveryOne?: boolean;
+   mentioned?: string[];
++  // @all nativo do WhatsApp em grupo (contextInfo.nonJidMentions = 1); patch da Wolf
++  mentionsAll?: boolean;
+   webhookUrl?: string;
+ }
+ 
+@@ -43,6 +45,8 @@ export class Metadata {
+   linkPreview?: boolean;
+   mentionsEveryOne?: boolean;
+   mentioned?: string[];
++  // @all nativo do WhatsApp em grupo (contextInfo.nonJidMentions = 1); patch da Wolf
++  mentionsAll?: boolean;
+   encoding?: boolean;
+   notConvertSticker?: boolean;
+ }
+diff --git a/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts b/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
+index 60e857f..e40d9d2 100644
+--- a/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
++++ b/src/api/integrations/channel/whatsapp/whatsapp.baileys.service.ts
+@@ -2372,7 +2372,11 @@ export class BaileysStartupService extends ChannelStartupService {
+           throw new NotFoundException('Group not found');
+         }
+ 
+-        if (options?.mentionsEveryOne) {
++        if (options?.mentionsAll) {
++          // patch da Wolf: @all nativo, como o app (nonJidMentions = 1, sem a lista de mencionados)
++          mentions = undefined;
++          contextInfo = { nonJidMentions: 1 };
++        } else if (options?.mentionsEveryOne) {
+           mentions = group.participants.map((participant) => participant.id);
+         } else if (options?.mentioned?.length) {
+           mentions = options.mentioned.map((mention) => {
+@@ -2392,6 +2396,7 @@ export class BaileysStartupService extends ChannelStartupService {
+           quoted,
+           null,
+           group?.ephemeralDuration,
++          contextInfo,
+           // group?.participants,
+         );
+       } else {
+@@ -2643,6 +2648,7 @@ export class BaileysStartupService extends ChannelStartupService {
+         linkPreview: data?.linkPreview,
+         mentionsEveryOne: data?.mentionsEveryOne,
+         mentioned: data?.mentioned,
++        mentionsAll: data?.mentionsAll,
+       },
+       isIntegration,
+     );
+@@ -2994,6 +3000,7 @@ export class BaileysStartupService extends ChannelStartupService {
+         quoted: data?.quoted,
+         mentionsEveryOne: data?.mentionsEveryOne,
+         mentioned: data?.mentioned,
++        mentionsAll: data?.mentionsAll,
+       },
+       isIntegration,
+     );
